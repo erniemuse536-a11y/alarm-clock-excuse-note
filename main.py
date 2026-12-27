@@ -18,6 +18,8 @@ def main() -> None:
         raise ValueError(f"Entry harus 1-200 karakter, sekarang {len(ENTRY)}.")
     if "\n" in ENTRY or "\r" in ENTRY:
         raise ValueError("Entry harus tepat satu baris.")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in ENTRY):
+        raise ValueError("Entry tidak boleh mengandung karakter kontrol.")
     if ENTRY != ENTRY.strip():
         raise ValueError("Entry tidak boleh punya whitespace di tepi.")
 
